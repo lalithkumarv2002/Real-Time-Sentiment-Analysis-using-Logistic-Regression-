@@ -1,0 +1,35 @@
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+import joblib
+
+# Simple dataset
+data = [
+    ("I love this product", 1),
+    ("This is amazing", 1),
+    ("I hate it", 0),
+    ("Very bad experience", 0),
+    ("It's okay", 1),
+    ("Not good at all", 0),
+    ("Highly recommend", 1),
+    ("Will never buy again", 0),
+]
+
+texts, ys = zip(*data)
+X_train, X_test, y_train, y_test = train_test_split(texts, ys, test_size=0.25, random_state=42)
+
+# Create model pipeline
+model = Pipeline([
+    ('tfidf', TfidfVectorizer()),
+    ('clf', LogisticRegression())
+])
+
+# Train model
+model.fit(X_train, y_train)
+print("✅ Model trained successfully")
+print("Accuracy:", model.score(X_test, y_test))
+
+# Save model
+joblib.dump(model, "model.joblib")
+print("Model saved as model.joblib")
